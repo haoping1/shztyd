@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>致同亿德 | 算力硬件美学</title>
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --accent-color: #007aff;
+            --text-main: #ffffff;
+            --text-dim: #888888;
+        }
+        body { margin: 0; background: var(--bg-color); color: var(--text-main); font-family: "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.6; }
+        
+        /* 顶部视觉 */
+        .hero { height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=80'); background-size: cover; background-position: center; }
+        .hero h1 { font-size: 3.5rem; letter-spacing: 5px; margin-bottom: 10px; }
+        .hero p { font-size: 1.2rem; color: var(--text-dim); max-width: 600px; }
+
+        /* 产品展示 */
+        .section { padding: 100px 5%; max-width: 1200px; margin: 0 auto; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .product-item { border-left: 1px solid #333; padding-left: 20px; transition: 0.5s; }
+        .product-item:hover { border-left: 1px solid var(--accent-color); }
+        .product-item h3 { font-size: 1.5rem; color: var(--accent-color); }
+        .product-item p { color: var(--text-dim); }
+
+        /* 联系方式 */
+        .footer { padding: 80px 5%; background: #111; text-align: center; color: var(--text-dim); }
+        .contact-btn { display: inline-block; padding: 15px 40px; border: 1px solid var(--text-main); color: var(--text-main); text-decoration: none; margin-top: 30px; transition: 0.3s; }
+        .contact-btn:hover { background: var(--text-main); color: var(--bg-color); }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>致同亿德</h1>
+        <p>深耕服务器领域十一年。我们不只是提供配件，我们是在为每一份数据寻找最稳固的家。</p>
+    </section>
+
+    <section class="section">
+        <div class="grid">
+            <div class="product-item">
+                <h3>计算核心</h3>
+                <p>从 Intel Xeon 到 AMD EPYC，每一颗处理器都经过严格测试，只为释放极致性能。</p>
+            </div>
+            <div class="product-item">
+                <h3>算力基石</h3>
+                <p>NVIDIA GPU 现货供应。在 AI 奔流的时代，我们为你提供最充足的燃料。</p>
+            </div>
+            <div class="product-item">
+                <h3>高速存储</h3>
+                <p>DDR5 高频内存与 NVMe 固态。数据在指尖飞驰，稳定性在底层扎根。</p>
+            </div>
+            <div class="product-item">
+                <h3>整机定制</h3>
+                <p>从 1U 到 4U，从通用型到存储型。按需定制，是我们的专业本色。</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>上海致同亿德电子科技有限公司</p>
+        <p>地址：上海市松江区研展路455号4幢607室 | 电话：135 0969 5300</p>
+        <a href="mailto:contact@ztyd.com" class="contact-btn">联络我们的硬件专家</a>
+    </footer>
+
+</body>
+</html>
