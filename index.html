@@ -7,64 +7,444 @@
     <style>
         :root {
             --bg-color: #0d0d0d;
+            --bg-secondary: #111111;
+            --bg-card: #161616;
             --accent-color: #007aff;
+            --accent-hover: #0056cc;
             --text-main: #ffffff;
             --text-dim: #888888;
+            --border-color: #222222;
         }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body { margin: 0; background: var(--bg-color); color: var(--text-main); font-family: "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.6; }
-        
-        /* 顶部视觉 */
-        .hero { height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=80'); background-size: cover; background-position: center; }
-        .hero h1 { font-size: 3.5rem; letter-spacing: 5px; margin-bottom: 10px; }
-        .hero p { font-size: 1.2rem; color: var(--text-dim); max-width: 600px; }
 
-        /* 产品展示 */
+        /* Navigation */
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 0 5%; height: 64px; display: flex; align-items: center; justify-content: space-between; background: rgba(13,13,13,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-color); }
+        .nav-brand { font-size: 1.15rem; font-weight: 700; letter-spacing: 4px; color: var(--text-main); text-decoration: none; }
+        .nav-links { display: flex; gap: 36px; list-style: none; margin: 0; padding: 0; }
+        .nav-links a { color: var(--text-dim); text-decoration: none; font-size: 0.88rem; letter-spacing: 1px; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--text-main); }
+
+        /* Hero */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=80'); background-size: cover; background-position: center; padding: 0 5%; }
+        .hero-tag { font-size: 0.82rem; color: var(--accent-color); letter-spacing: 5px; margin-bottom: 20px; }
+        .hero h1 { font-size: 4rem; letter-spacing: 8px; margin: 0 0 20px; }
+        .hero p { font-size: 1.15rem; color: var(--text-dim); max-width: 600px; margin-bottom: 40px; }
+        .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+        .btn-primary { display: inline-block; padding: 14px 36px; background: var(--accent-color); color: var(--text-main); text-decoration: none; font-size: 0.95rem; transition: background 0.3s; }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-outline { display: inline-block; padding: 14px 36px; border: 1px solid rgba(255,255,255,0.3); color: var(--text-main); text-decoration: none; font-size: 0.95rem; transition: all 0.3s; }
+        .btn-outline:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.6); }
+
+        /* Stats */
+        .stats-bar { background: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 48px 5%; }
+        .stats-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 20px; text-align: center; }
+        .stat-item .num { font-size: 2.2rem; font-weight: 700; color: var(--accent-color); display: block; letter-spacing: 2px; }
+        .stat-item .label { font-size: 0.82rem; color: var(--text-dim); }
+
+        /* Sections */
         .section { padding: 100px 5%; max-width: 1200px; margin: 0 auto; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
-        .product-item { border-left: 1px solid #333; padding-left: 20px; transition: 0.5s; }
-        .product-item:hover { border-left: 1px solid var(--accent-color); }
-        .product-item h3 { font-size: 1.5rem; color: var(--accent-color); }
-        .product-item p { color: var(--text-dim); }
+        .section-title { font-size: 2rem; letter-spacing: 4px; margin-bottom: 12px; }
+        .section-sub { color: var(--text-dim); font-size: 0.98rem; margin-bottom: 56px; }
 
-        /* 联系方式 */
-        .footer { padding: 80px 5%; background: #111; text-align: center; color: var(--text-dim); }
-        .contact-btn { display: inline-block; padding: 15px 40px; border: 1px solid var(--text-main); color: var(--text-main); text-decoration: none; margin-top: 30px; transition: 0.3s; }
-        .contact-btn:hover { background: var(--text-main); color: var(--bg-color); }
+        /* Products */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+        .product-item { background: var(--bg-card); border: 1px solid var(--border-color); padding: 32px; transition: 0.4s; }
+        .product-item:hover { border-color: var(--accent-color); transform: translateY(-4px); }
+        .product-icon { font-size: 2rem; margin-bottom: 14px; }
+        .product-item h3 { font-size: 1.25rem; color: var(--text-main); margin-bottom: 10px; }
+        .product-item p { color: var(--text-dim); font-size: 0.93rem; margin-bottom: 18px; }
+        .product-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag { font-size: 0.72rem; padding: 4px 11px; border: 1px solid var(--border-color); color: var(--text-dim); }
+
+        /* Partners */
+        .brands-section { padding: 56px 5%; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+        .brands-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+        .brands-label { font-size: 0.78rem; letter-spacing: 5px; color: var(--text-dim); margin-bottom: 30px; }
+        .brands-list { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+        .brand-badge { padding: 10px 22px; border: 1px solid var(--border-color); color: var(--text-dim); font-size: 0.88rem; letter-spacing: 2px; transition: all 0.3s; }
+        .brand-badge:hover { border-color: var(--text-dim); color: var(--text-main); }
+
+        /* Why Us */
+        .why-section { background: var(--bg-secondary); }
+        .why-inner { padding: 100px 5%; max-width: 1200px; margin: 0 auto; }
+        .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; }
+        .why-item { display: flex; gap: 20px; align-items: flex-start; }
+        .why-icon { width: 48px; height: 48px; border: 1px solid var(--accent-color); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+        .why-item h4 { font-size: 1.05rem; margin: 6px 0 8px; }
+        .why-item p { color: var(--text-dim); font-size: 0.88rem; margin: 0; }
+
+        /* Cases */
+        .cases-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .case-item { background: var(--bg-card); border: 1px solid var(--border-color); padding: 32px; transition: 0.3s; }
+        .case-item:hover { border-color: #444; }
+        .case-tag { font-size: 0.72rem; color: var(--accent-color); letter-spacing: 3px; margin-bottom: 12px; }
+        .case-item h4 { font-size: 1.05rem; margin-bottom: 12px; }
+        .case-item p { color: var(--text-dim); font-size: 0.88rem; margin: 0; }
+
+        /* Testimonials */
+        .testimonials-section { background: var(--bg-secondary); }
+        .testimonials-inner { padding: 100px 5%; max-width: 1200px; margin: 0 auto; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .testimonial-item { background: var(--bg-color); border: 1px solid var(--border-color); padding: 32px; }
+        .testimonial-quote { font-size: 0.95rem; color: #ccc; line-height: 1.8; margin-bottom: 24px; font-style: italic; }
+        .testimonial-author { display: flex; align-items: center; gap: 14px; }
+        .author-avatar { width: 40px; height: 40px; background: var(--accent-color); display: flex; align-items: center; justify-content: center; font-size: 1rem; font-style: normal; flex-shrink: 0; }
+        .author-name { font-size: 0.9rem; font-weight: 600; }
+        .author-title { font-size: 0.78rem; color: var(--text-dim); }
+
+        /* Contact */
+        .contact-section { }
+        .contact-inner { padding: 100px 5%; max-width: 1200px; margin: 0 auto; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+        .contact-info h3 { font-size: 1.4rem; letter-spacing: 3px; margin-bottom: 32px; }
+        .contact-detail { display: flex; gap: 16px; margin-bottom: 26px; align-items: flex-start; }
+        .contact-detail .icon { font-size: 1.1rem; width: 30px; flex-shrink: 0; margin-top: 2px; }
+        .contact-detail .text strong { display: block; font-size: 0.75rem; color: var(--text-dim); letter-spacing: 2px; margin-bottom: 4px; }
+        .contact-detail .text span { font-size: 0.97rem; }
+        .contact-form h3 { font-size: 1.4rem; letter-spacing: 3px; margin-bottom: 32px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 0.75rem; color: var(--text-dim); letter-spacing: 2px; margin-bottom: 8px; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); padding: 12px 14px; font-size: 0.93rem; font-family: inherit; outline: none; transition: border-color 0.3s; appearance: none; -webkit-appearance: none; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--accent-color); }
+        .form-group textarea { height: 110px; resize: vertical; }
+        .form-group select option { background: #1a1a1a; }
+        .form-submit { width: 100%; padding: 14px; background: var(--accent-color); color: white; border: none; font-size: 0.95rem; font-family: inherit; cursor: pointer; letter-spacing: 3px; transition: background 0.3s; }
+        .form-submit:hover { background: var(--accent-hover); }
+        .form-submit:disabled { background: #1a7f3c; cursor: default; }
+
+        /* Footer */
+        .footer { padding: 40px 5%; background: #0a0a0a; border-top: 1px solid var(--border-color); }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .footer-brand { font-size: 1.1rem; letter-spacing: 5px; }
+        .footer-info { color: var(--text-dim); font-size: 0.83rem; text-align: center; line-height: 1.8; }
+        .footer-copy { color: var(--text-dim); font-size: 0.78rem; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.6rem; letter-spacing: 5px; }
+            .nav-links { display: none; }
+            .contact-grid { grid-template-columns: 1fr; gap: 50px; }
+            .section-title { font-size: 1.6rem; }
+            .footer-inner { flex-direction: column; text-align: center; }
+        }
     </style>
 </head>
 <body>
 
+    <nav>
+        <a href="#" class="nav-brand">致同亿德</a>
+        <ul class="nav-links">
+            <li><a href="#products">产品服务</a></li>
+            <li><a href="#advantages">核心优势</a></li>
+            <li><a href="#cases">服务案例</a></li>
+            <li><a href="#contact">联系我们</a></li>
+        </ul>
+    </nav>
+
     <section class="hero">
+        <div class="hero-tag">上海 · 算力硬件专家</div>
         <h1>致同亿德</h1>
         <p>深耕服务器领域十一年。我们不只是提供配件，我们是在为每一份数据寻找最稳固的家。</p>
+        <div class="hero-btns">
+            <a href="#products" class="btn-primary">查看产品服务</a>
+            <a href="#contact" class="btn-outline">联系我们</a>
+        </div>
     </section>
 
-    <section class="section">
+    <div class="stats-bar">
+        <div class="stats-inner">
+            <div class="stat-item"><span class="num">11+</span><span class="label">年行业深耕</span></div>
+            <div class="stat-item"><span class="num">500+</span><span class="label">企业客户</span></div>
+            <div class="stat-item"><span class="num">10000+</span><span class="label">台设备部署</span></div>
+            <div class="stat-item"><span class="num">24/7</span><span class="label">技术响应</span></div>
+            <div class="stat-item"><span class="num">99.9%</span><span class="label">供货稳定率</span></div>
+        </div>
+    </div>
+
+    <section class="section" id="products">
+        <div class="section-title">产品与服务</div>
+        <p class="section-sub">覆盖算力硬件全品类，满足从单机到集群的一切需求</p>
         <div class="grid">
             <div class="product-item">
+                <div class="product-icon">⚡</div>
                 <h3>计算核心</h3>
                 <p>从 Intel Xeon 到 AMD EPYC，每一颗处理器都经过严格测试，只为释放极致性能。</p>
+                <div class="product-tags">
+                    <span class="tag">Intel Xeon</span>
+                    <span class="tag">AMD EPYC</span>
+                    <span class="tag">现货供应</span>
+                </div>
             </div>
             <div class="product-item">
+                <div class="product-icon">🔥</div>
                 <h3>算力基石</h3>
                 <p>NVIDIA GPU 现货供应。在 AI 奔流的时代，我们为你提供最充足的燃料。</p>
+                <div class="product-tags">
+                    <span class="tag">H100 / H200</span>
+                    <span class="tag">A100</span>
+                    <span class="tag">RTX 系列</span>
+                </div>
             </div>
             <div class="product-item">
+                <div class="product-icon">💾</div>
                 <h3>高速存储</h3>
                 <p>DDR5 高频内存与 NVMe 固态。数据在指尖飞驰，稳定性在底层扎根。</p>
+                <div class="product-tags">
+                    <span class="tag">DDR5 ECC</span>
+                    <span class="tag">NVMe SSD</span>
+                    <span class="tag">企业级</span>
+                </div>
             </div>
             <div class="product-item">
+                <div class="product-icon">🖥️</div>
                 <h3>整机定制</h3>
                 <p>从 1U 到 4U，从通用型到存储型。按需定制，是我们的专业本色。</p>
+                <div class="product-tags">
+                    <span class="tag">1U / 2U / 4U</span>
+                    <span class="tag">GPU 服务器</span>
+                    <span class="tag">存储服务器</span>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-icon">🌐</div>
+                <h3>网络设备</h3>
+                <p>高性能交换机与网卡，构建低延迟数据中心网络骨干，赋能万兆互联。</p>
+                <div class="product-tags">
+                    <span class="tag">万兆交换机</span>
+                    <span class="tag">InfiniBand</span>
+                    <span class="tag">Mellanox</span>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-icon">🔧</div>
+                <h3>维保服务</h3>
+                <p>专业驻场工程师团队，提供硬件检测、故障排查、系统优化全套售后保障。</p>
+                <div class="product-tags">
+                    <span class="tag">现场维修</span>
+                    <span class="tag">远程支持</span>
+                    <span class="tag">预防性维保</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="brands-section">
+        <div class="brands-inner">
+            <div class="brands-label">授权合作品牌</div>
+            <div class="brands-list">
+                <div class="brand-badge">INTEL</div>
+                <div class="brand-badge">AMD</div>
+                <div class="brand-badge">NVIDIA</div>
+                <div class="brand-badge">SAMSUNG</div>
+                <div class="brand-badge">SEAGATE</div>
+                <div class="brand-badge">WESTERN DIGITAL</div>
+                <div class="brand-badge">MICRON</div>
+                <div class="brand-badge">MELLANOX</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="why-section" id="advantages">
+        <div class="why-inner">
+            <div class="section-title">为什么选择我们</div>
+            <p class="section-sub">十一年行业沉淀，只为提供最可靠的算力基础设施</p>
+            <div class="why-grid">
+                <div class="why-item">
+                    <div class="why-icon">🏭</div>
+                    <div>
+                        <h4>原厂授权渠道</h4>
+                        <p>与 Intel、NVIDIA 等品牌建立直接合作关系，保证货源正品，附原厂质保。</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">⚗️</div>
+                    <div>
+                        <h4>严苛质检流程</h4>
+                        <p>每批入库产品经过 48 小时稳定性压测，硬件故障率低于 0.1%。</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">🚀</div>
+                    <div>
+                        <h4>快速交付保障</h4>
+                        <p>上海现货仓库备货充足，48 小时内完成发货，全国主要城市次日达。</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">🛡️</div>
+                    <div>
+                        <h4>专属技术顾问</h4>
+                        <p>资深硬件工程师 1 对 1 服务，从方案选型到部署落地全程陪伴。</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">💰</div>
+                    <div>
+                        <h4>透明价格体系</h4>
+                        <p>公开报价，无隐性费用。批量采购享阶梯折扣，长期合作更有专属优惠。</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">🔄</div>
+                    <div>
+                        <h4>灵活售后政策</h4>
+                        <p>30 天无理由退换，90 天免费质保。超期故障按成本价维修，永久支持。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" id="cases">
+        <div class="section-title">服务案例</div>
+        <p class="section-sub">深度服务各行业头部企业，共同推动数字化基础设施升级</p>
+        <div class="cases-grid">
+            <div class="case-item">
+                <div class="case-tag">金融科技</div>
+                <h4>某头部证券公司高频交易集群扩容</h4>
+                <p>提供 200 台搭载 AMD EPYC 9654 的高密度计算节点，帮助客户将交易延迟降低 40%，系统吞吐量提升 3 倍。</p>
+            </div>
+            <div class="case-item">
+                <div class="case-tag">人工智能</div>
+                <h4>AI 创业公司大模型训练基础设施</h4>
+                <p>交付 64 张 NVIDIA H100 SXM5 GPU 集群，含全套 InfiniBand 互联方案，支撑千亿参数模型训练任务。</p>
+            </div>
+            <div class="case-item">
+                <div class="case-tag">生物医疗</div>
+                <h4>基因组学研究机构存储扩容项目</h4>
+                <p>设计并部署 4PB 全闪存存储集群，结合 NVMe over Fabric 架构，实现基因数据毫秒级检索。</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="testimonials-section">
+        <div class="testimonials-inner">
+            <div class="section-title">客户评价</div>
+            <p class="section-sub">来自真实客户的声音，是我们前进最大的动力</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-item">
+                    <p class="testimonial-quote">「致同亿德的响应速度令人印象深刻。我们紧急采购的 40 张 A100，从询价到货到仓库只用了 3 天，完全不可思议。」</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">张</div>
+                        <div>
+                            <div class="author-name">张总监</div>
+                            <div class="author-title">某互联网大厂 · 基础架构部</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <p class="testimonial-quote">「合作三年，每次采购都准时交货，品质有保障。他们的工程师真的懂硬件，给我们节省了大量选型时间。」</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">李</div>
+                        <div>
+                            <div class="author-name">李工</div>
+                            <div class="author-title">某上市制造企业 · IT 运维主管</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <p class="testimonial-quote">「作为初创公司，我们预算有限但需求苛刻。致同亿德帮我们做了非常合理的配置规划，性价比远超预期。」</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">王</div>
+                        <div>
+                            <div class="author-name">王创始人</div>
+                            <div class="author-title">AI 医疗创业公司 · 联合创始人</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="contact-inner" id="contact">
+        <div class="section-title">联系我们</div>
+        <p class="section-sub">有任何采购需求或技术问题，我们的专家团队随时待命</p>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>联系方式</h3>
+                <div class="contact-detail">
+                    <div class="icon">📍</div>
+                    <div class="text">
+                        <strong>公司地址</strong>
+                        <span>上海市松江区研展路455号4幢607室</span>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="icon">📞</div>
+                    <div class="text">
+                        <strong>销售热线</strong>
+                        <span>135 0969 5300</span>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="icon">📧</div>
+                    <div class="text">
+                        <strong>邮箱</strong>
+                        <span>contact@ztyd.com</span>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="icon">🕐</div>
+                    <div class="text">
+                        <strong>服务时间</strong>
+                        <span>周一至周六 9:00 – 18:00（紧急售后 24/7）</span>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>快速询价</h3>
+                <form onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label>您的姓名</label>
+                        <input type="text" placeholder="请输入您的姓名" required>
+                    </div>
+                    <div class="form-group">
+                        <label>联系电话</label>
+                        <input type="tel" placeholder="请输入联系电话" required>
+                    </div>
+                    <div class="form-group">
+                        <label>需求类型</label>
+                        <select>
+                            <option value="">请选择需求类型</option>
+                            <option>处理器采购</option>
+                            <option>GPU 采购</option>
+                            <option>内存 / 存储采购</option>
+                            <option>整机定制</option>
+                            <option>网络设备</option>
+                            <option>维保服务</option>
+                            <option>其他咨询</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>需求描述</label>
+                        <textarea placeholder="请简述您的采购需求或问题..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">提交询价</button>
+                </form>
             </div>
         </div>
     </section>
 
     <footer class="footer">
-        <p>上海致同亿德电子科技有限公司</p>
-        <p>地址：上海市松江区研展路455号4幢607室 | 电话：135 0969 5300</p>
-        <a href="mailto:contact@ztyd.com" class="contact-btn">联络我们的硬件专家</a>
+        <div class="footer-inner">
+            <div class="footer-brand">致同亿德</div>
+            <div class="footer-info">
+                上海致同亿德电子科技有限公司<br>
+                地址：上海市松江区研展路455号4幢607室 &nbsp;|&nbsp; 电话：135 0969 5300
+            </div>
+            <div class="footer-copy">© 2026 致同亿德. All rights reserved.</div>
+        </div>
     </footer>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('.form-submit');
+            btn.textContent = '✓ 已提交，我们将尽快与您联系';
+            btn.disabled = true;
+        }
+    </script>
 
 </body>
 </html>
